@@ -1,0 +1,55 @@
+{
+  "name": "magpie-workbuddy-turing-win",
+  "version": "1.0.0",
+  "description": "Zero-fork Windows companion plugin for Magpie that injects native WorkBuddy CN X-Device-Token headers without modifying or blocking @magpie-community/opencode-workbuddy-auth updates.",
+  "type": "module",
+  "main": "index.mjs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "index.mjs",
+    "core.mjs",
+    "turing-token.mjs",
+    "turing-worker.cjs",
+    "scripts/probe-live.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "workbuddy",
+    "codebuddy",
+    "windows"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/unisong/magpie-workbuddy-turing-win.git"
+  },
+  "homepage": "https://github.com/unisong/magpie-workbuddy-turing-win#readme",
+  "bugs": {
+    "url": "https://github.com/unisong/magpie-workbuddy-turing-win/issues"
+  },
+  "scripts": {
+    "test": "node --test tests/sidecar.test.mjs",
+    "test:live": "node scripts/probe-live.mjs"
+  },
+  "magpie": {
+    "name": "WorkBuddy 国内版设备令牌 (Windows)",
+    "summary": {
+      "zh": "零侵入伴生插件：与官方 WorkBuddy 插件共存且兼容自动更新，在 Windows 上按需调用本机原生 turing-sdk 为国内版请求注入 X-Device-Token（空闲 0 常驻内存）。",
+      "en": "Zero-fork Windows sidecar plugin compatible with official WorkBuddy plugin auto-updates: mints native X-Device-Token on demand for WorkBuddy CN with zero idle memory overhead."
+    },
+    "options": {
+      "enabled": true,
+      "sdkDir": "",
+      "runtimePath": "",
+      "channelId": 109144,
+      "productVersion": "5.13.2",
+      "refreshMinutes": 4,
+      "timeoutMs": 15000
+    }
+  }
+}
